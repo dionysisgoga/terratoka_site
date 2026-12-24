@@ -64,3 +64,6 @@ if(sign&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:
     letters.forEach((l,i)=>setTimeout(()=>{l.classList.add('on');if(i)letters[i-1].classList.remove('caret');l.classList.add('caret')},600+i*160));
   },{threshold:1}).observe(sign);
 }
+
+// Installable app and offline reading
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
