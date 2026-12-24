@@ -49,3 +49,18 @@ if(dd){
   addEventListener('click',e=>{if(!dd.contains(e.target))closeAll()});
   addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();if(dd.contains(document.activeElement))document.activeElement.blur()}});
 }
+
+// Footer logo and name appear as if typed (skipped for reduced motion)
+const sign=document.querySelector('footer .logo');
+if(sign&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const img=sign.querySelector('img'),name=sign.textContent.trim();
+  const word=document.createElement('span');word.className='typed';word.setAttribute('aria-hidden','true');
+  const letters=[...name].map(c=>{const l=document.createElement('span');l.textContent=c;word.appendChild(l);return l});
+  const spoken=document.createElement('span');spoken.className='sr';spoken.textContent=name;
+  sign.replaceChildren(img,word,spoken);sign.classList.add('typing');
+  new IntersectionObserver((es,io)=>{
+    if(!es[0].isIntersecting)return;io.disconnect();
+    setTimeout(()=>img.classList.add('on'),150);
+    letters.forEach((l,i)=>setTimeout(()=>{l.classList.add('on');if(i)letters[i-1].classList.remove('caret');l.classList.add('caret')},600+i*160));
+  },{threshold:1}).observe(sign);
+}
