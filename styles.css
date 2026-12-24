@@ -211,3 +211,11 @@ footer .logo .typed,footer .logo .typed span{color:#fff}
 .start .ge{background:#0d5c75}.start .ro{background:#8a4300}.start .pk{background:#14603a}.start .ng{background:var(--red)}
 @media(max-width:760px){.focus{grid-template-columns:1fr}.start{grid-template-columns:repeat(2,1fr)}}
 #communities .start+p a{color:#fff;font-weight:700}
+
+/* Language switch */
+.lang{margin-left:auto;margin-right:14px;font-weight:700;white-space:nowrap}
+.lang a,.lang strong{display:inline-block;padding:8px 4px;color:var(--ink)}.lang strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+@media(min-width:1061px){nav .lang{order:3;margin:0 0 0 18px}}
+/* Greek text runs longer */
+@media(max-width:360px){nav .logo{font-size:24px;gap:6px}nav .logo img{width:32px;height:32px}.lang{margin-right:8px;font-size:14px}nav .menu{padding:6px 10px}
+ html[lang=el] .tabs a{font-size:11px;padding-left:2px;padding-right:2px;min-width:0}}

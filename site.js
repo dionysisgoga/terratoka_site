@@ -19,11 +19,12 @@ document.querySelectorAll('[data-hello]').forEach(b=>b.addEventListener('click',
 }));
 
 // Challenge checklist: progress stays on the visitor's own device
+const el=document.documentElement.lang==='el';
 const boxes=[...document.querySelectorAll('[data-step]')];
 if(boxes.length){
   let saved=[];try{saved=JSON.parse(localStorage.getItem('challenge1'))||[]}catch(e){}
   const bar=document.getElementById('bar'),count=document.getElementById('count');
-  const update=()=>{const done=boxes.filter(b=>b.checked).length;bar.value=done;count.textContent=done+' of '+boxes.length+' steps done';
+  const update=()=>{const done=boxes.filter(b=>b.checked).length;bar.value=done;count.textContent=el?done+' από '+boxes.length+' βήματα':done+' of '+boxes.length+' steps done';
     try{localStorage.setItem('challenge1',JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}};
   boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',update)});update();
 }
@@ -31,7 +32,7 @@ if(boxes.length){
 // Pause button for the moving ticker
 document.querySelector('.ticker button')?.addEventListener('click',e=>{
   const off=e.target.closest('.ticker').classList.toggle('paused');
-  e.target.textContent=off?'Play':'Pause';
+  e.target.textContent=el?(off?'Αναπαραγωγή':'Παύση'):(off?'Play':'Pause');
 });
 
 // Communities dropdown: hover on desktop, tap on touch screens
